@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <script type="text/javascript">
+      var x = 200;
+      var y = 100;
+      var dx = 10,
+        dy = 10;
+      var rx = 200;
+      var timeid;
+      var point = 0;
+      function move() {
+        var ball = document.getElementById("ball");
+        x = x + dx;
+        y = y + dy;
+        ball.style.left = x + "px";
+        ball.style.top = y + "px";
+        if (x <= 50 || x >= 450) {
+          dx = dx * -1;
+        }
+        if (y <= 50 || y >= 450) {
+          dy = dy * -1;
+        }
+        if (x >= rx && x <= rx + 50 && y == 400) {
+          dy = dy * -1;
+          point = point + 10;
+
+          var pointMsg = document.getElementById("pointMsg");
+          pointMsg.value = point;
+        }
+      }
+      function racket(event) {
+        var bar = document.getElementById("bar");
+        rx = event.clientX - 25;
+        if (rx >= 50 && rx <= 450) {
+          bar.style.left = rx + "px";
+        }
+      }
+    </script>
+  </head>
+  <body onload="timeid = setInterval(move, 100)" onmousemove="racket(event)">
+    <div style="position: absolute; left: 200px; top: 20px">
+      <input id="pointMsg" type="text" size="10" value="0" />
+    </div>
+    <img src="wall.png" style="position: absolute; left: 46px; top: 46px" />
+    <img
+      id="ball"
+      src="ball.png"
+      style="position: absolute; left: 200px; top: 100px"
+    />
+    <img
+      id="bar"
+      src="bar.png"
+      style="position: absolute; left: 200px; top: 400px"
+    />
+  </body>
+</html>
